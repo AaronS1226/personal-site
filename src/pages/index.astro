@@ -1,0 +1,396 @@
+---
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="Aaron Latham — personal site" />
+    <title>AARON LATHAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+
+    <!-- ── HERO ──────────────────────────────────────────── -->
+    <section class="hero">
+      <canvas id="starfield"></canvas>
+
+      <div class="hero-content">
+        <div class="avatar-wrap">
+          <div class="avatar"></div>
+        </div>
+        <h1 class="name">AARON LATHAM</h1>
+        <p class="tagline">Builder &amp; thinker</p>
+      </div>
+    </section>
+
+    <!-- ── MAIN CONTENT ──────────────────────────────────── -->
+    <main class="container">
+      <div class="grid">
+
+        <!-- LEFT: About -->
+        <section class="col-left">
+          <h2 class="section-label">About</h2>
+          <p>
+            I'm a curious person who likes to build things. I spend most of my time
+            thinking about software, systems, and the ideas that sit at the edges of
+            both. I'm happiest when I'm learning something new or shipping something
+            real.
+          </p>
+          <p>
+            Previously I worked on products that touched millions of people, and before
+            that I studied things that had nothing to do with tech. That background
+            shapes how I approach problems — I try to think from first principles and
+            stay skeptical of received wisdom.
+          </p>
+          <p>
+            Outside of work I read a lot, walk around cities I've never been to, and
+            occasionally lose hours to a good puzzle.
+          </p>
+        </section>
+
+        <!-- RIGHT: Current + Links -->
+        <aside class="col-right">
+          <div class="right-block">
+            <h2 class="section-label">Current</h2>
+            <p>
+              Working on something new. More details soon.
+            </p>
+          </div>
+
+          <div class="right-block">
+            <h2 class="section-label">Links</h2>
+            <ul class="link-list">
+              <li>
+                <a href="https://twitter.com/aaronlatham" target="_blank" rel="noopener">
+                  Twitter / X
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/aaronlatham" target="_blank" rel="noopener">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/aaronlatham" target="_blank" rel="noopener">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href="mailto:aaronlatham2020@gmail.com">
+                  Email
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- ── FOOTER ────────────────────────────────────────── -->
+    <footer class="footer">
+      <span>Aaron Latham &mdash; {new Date().getFullYear()}</span>
+    </footer>
+
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg:        #0b0b0f;
+    --bg-alt:    #111118;
+    --text:      #d4d4d8;
+    --text-dim:  #71717a;
+    --accent:    #a1a1aa;
+    --border:    #27272a;
+    --white:     #fafafa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ───────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #starfield {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* circular headshot placeholder */
+  .avatar-wrap {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(145deg, #3f3f46, #27272a);
+  }
+
+  .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #1c1c24;
+    background-image:
+      radial-gradient(circle at 35% 35%, #2e2e38 0%, #1c1c24 60%);
+  }
+
+  .name {
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .tagline {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── MAIN ───────────────────────────────────────────────── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 32px 100px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* ── TYPOGRAPHY ─────────────────────────────────────────── */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  p {
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── RIGHT COLUMN ───────────────────────────────────────── */
+  .col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+
+  .right-block {}
+
+  /* ── LINKS ──────────────────────────────────────────────── */
+  .link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .link-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .link-list a::after {
+    content: '↗';
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    transition: color 0.15s ease;
+  }
+
+  .link-list a:hover {
+    color: var(--white);
+  }
+
+  .link-list a:hover::after {
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  /* ── MOBILE ─────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .container {
+      padding: 60px 24px 80px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 52px;
+    }
+
+    .col-right {
+      gap: 44px;
+    }
+
+    .hero {
+      min-height: 100svh;
+    }
+  }
+</style>
+
+<script>
+  // ── Starfield canvas animation ──────────────────────────────
+  const canvas = document.getElementById('starfield') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+
+  let W = 0, H = 0;
+  let stars: Star[] = [];
+  let raf: number;
+
+  interface Star {
+    x: number;
+    y: number;
+    z: number;    // depth 0..1  (1 = far, 0 = close)
+    vx: number;
+    vy: number;
+    size: number;
+    opacity: number;
+    twinkleSpeed: number;
+    twinkleOffset: number;
+  }
+
+  function rand(min: number, max: number) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function makeStar(): Star {
+    const z = Math.random();
+    return {
+      x: rand(0, W),
+      y: rand(0, H),
+      z,
+      vx: rand(-0.06, 0.06) * (1 - z * 0.7),
+      vy: rand(-0.04, 0.04) * (1 - z * 0.7),
+      size: rand(0.3, 1.1) * (1 - z * 0.5),
+      opacity: rand(0.2, 0.9),
+      twinkleSpeed: rand(0.003, 0.012),
+      twinkleOffset: rand(0, Math.PI * 2),
+    };
+  }
+
+  function resize() {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width  = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+
+    // Rebuild stars, preserving density across resizes
+    const count = Math.floor((W * H) / 2200);
+    stars = Array.from({ length: count }, makeStar);
+  }
+
+  function draw(t: number) {
+    ctx.clearRect(0, 0, W, H);
+
+    for (const s of stars) {
+      // drift
+      s.x += s.vx;
+      s.y += s.vy;
+
+      // wrap
+      if (s.x < 0) s.x = W;
+      if (s.x > W) s.x = 0;
+      if (s.y < 0) s.y = H;
+      if (s.y > H) s.y = 0;
+
+      // twinkle
+      const alpha = s.opacity * (0.6 + 0.4 * Math.sin(t * s.twinkleSpeed + s.twinkleOffset));
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200, 200, 220, ${alpha})`;
+      ctx.fill();
+    }
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  function init() {
+    resize();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(raf);
+    resize();
+    raf = requestAnimationFrame(draw);
+  });
+
+  init();
+</script>
